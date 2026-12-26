@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071510">
+  <meta name="description" content="念药本机大屏：看药盒照片、听家人录音、记录吃药；数据仅保存在本机浏览器，不会自动同步到其他设备。">
+  <title>念药 · 电视大屏</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tv.css">
+  <script src="data.js?v=20261120-audit-fixes-1" defer></script>
+  <script src="wechat-demo.js?v=20261120-audit-fixes-1" defer></script>
+  <script src="tv.js?v=20261120-audit-fixes-1" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z"/><path d="m8 15 8-8"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  </svg>
+
+  <main id="tv-app">
+    <header class="tv-header">
+      <a class="tv-brand" href="index.html" aria-label="返回念药主页"><span class="tv-brand-mark"><svg><use href="#i-pill"></use></svg></span><span>念药<small>本机大屏模式</small></span></a>
+      <div class="tv-header-right">
+        <span id="connection-dot" class="connection-dot"><i></i>本机浏览器药单</span>
+        <button id="sound-toggle" class="sound-toggle" aria-pressed="false"><svg><use href="#i-volume"></use></svg><span>声音已关 · 开启</span></button>
+      </div>
+    </header>
+
+    <section id="idle-screen" class="idle-screen">
+      <div class="clock-block">
+        <p id="tv-date" class="tv-date"></p>
+        <time id="tv-clock" class="tv-clock"></time>
+        <p class="clock-note">时间不着急，药别落下</p>
+      </div>
+      <div id="next-dose" class="next-dose"></div>
+      <div id="completed-doses" class="completed-doses"></div>
+    </section>
+
+    <section id="alert-screen" class="alert-screen" hidden aria-live="assertive">
+      <div class="alert-content">
+        <div class="alert-heading">
+          <h1>该吃药了</h1>
+          <div class="alert-kicker"><svg><use href="#i-bell"></use></svg><span id="alert-slot-name"></span></div>
+          <p id="demo-mode-note" class="demo-mode-note" hidden>演示模式 · 不改变真实记录和库存</p>
+        </div>
+        <p id="alert-time" class="alert-time"></p>
+        <div id="alert-medicines" class="alert-medicines"></div>
+        <div class="alert-actions">
+          <button id="listen-reminder" class="tv-action listen"><svg><use href="#i-volume"></use></svg><span>听提醒</span></button>
+          <button id="mark-taken" class="tv-action taken"><svg><use href="#i-check"></use></svg><span>这一顿吃过了</span></button>
+          <button id="exit-demo" class="exit-demo" hidden><svg><use href="#i-back"></use></svg>退出演示</button>
+        </div>
+        <p id="playback-status" class="playback-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="tv-toast" class="tv-toast" role="status"></div>
+  <footer class="tv-footer">
+    <span>药单、照片、录音和记录仅保存在本机浏览器；手机与电视不会自动同步。</span>
+    <a href="index.html#manage">家人管理</a>
+    <button id="demo-button">演示一遍</button>
+  </footer>
+</body>
+</html>
